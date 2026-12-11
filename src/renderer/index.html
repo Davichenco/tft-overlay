@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https://raw.communitydragon.org data:; style-src 'self'; script-src 'self'" />
+  <title>TFT Overlay</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="titlebar">
+      <div class="brand"><span class="hex"></span>Asistente TFT <span id="setBadge" class="badge"></span></div>
+      <div class="win-actions">
+        <button id="btnGhost" class="icon-btn" title="Modo fantasma: los clics pasan al juego (Ctrl+Shift+X)">◌</button>
+        <button id="btnMin" class="icon-btn" title="Minimizar">–</button>
+        <button id="btnHide" class="icon-btn" title="Ocultar (Ctrl+Shift+T)">×</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button data-tab="items" class="active">Objetos</button>
+      <button data-tab="comp">Composición</button>
+      <button data-tab="traits">Rasgos</button>
+      <button data-tab="profile">Perfil</button>
+      <button data-tab="settings">Ajustes</button>
+    </nav>
+
+    <main id="content">
+      <div class="loading" id="loading">Cargando datos del set…</div>
+
+      <section id="tab-items" class="tab active">
+        <h3>Tus componentes <small>clic para añadir · clic derecho para quitar</small></h3>
+        <div id="componentPicker" class="component-row"></div>
+        <div class="row-between">
+          <h3>Puedes fabricar</h3>
+          <button id="clearInv" class="link-btn">Vaciar</button>
+        </div>
+        <div id="craftable" class="item-list"></div>
+        <h3>Mejor reparto <small>máximo de objetos completos</small></h3>
+        <div id="bestCombo" class="item-list"></div>
+        <h3>Tabla de recetas</h3>
+        <div id="recipeGrid" class="recipe-grid"></div>
+      </section>
+
+      <section id="tab-comp" class="tab">
+        <div class="row-between">
+          <h3>Tablero <small id="boardCount"></small></h3>
+          <button id="clearBoard" class="link-btn">Vaciar</button>
+        </div>
+        <div id="board" class="board"></div>
+        <h3>Rasgos activos</h3>
+        <div id="activeTraits" class="trait-list"></div>
+        <h3>Sugerencias</h3>
+        <div id="suggestions" class="suggestions"></div>
+        <h3>Campeones</h3>
+        <div class="filters">
+          <input id="champSearch" type="search" placeholder="Buscar campeón o rasgo…" />
+          <select id="costFilter">
+            <option value="">Todos</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+        <div id="champGrid" class="champ-grid"></div>
+      </section>
+
+      <section id="tab-traits" class="tab">
+        <input id="traitSearch" type="search" placeholder="Buscar rasgo…" />
+        <div id="traitIndex"></div>
+      </section>
+
+      <section id="tab-profile" class="tab">
+        <div id="profileSetup" class="card hidden">
+          <h3>Conecta tu cuenta de Riot</h3>
+          <label>Riot ID <input id="riotId" placeholder="Nombre#TAG" /></label>
+          <label>Región <select id="platform"></select></label>
+          <label>API key <input id="apiKey" type="password" placeholder="RGAPI-…" autocomplete="off" /></label>
+          <p class="hint">Consíguela en <a href="#" id="riotPortal">developer.riotgames.com</a>. Las claves de desarrollo
+            caducan cada 24 h; para uso continuado pide una «Personal API Key». Se guarda cifrada en tu equipo.</p>
+          <div class="row-between">
+            <button id="saveProfile" class="primary">Guardar y cargar</button>
+            <button id="cancelProfile" class="link-btn">Cancelar</button>
+          </div>
+        </div>
+        <div id="profileView">
+          <div class="row-between">
+            <h3 id="profileName">Perfil</h3>
+            <div>
+              <button id="refreshProfile" class="link-btn">Actualizar</button>
+              <button id="editProfile" class="link-btn">Configurar</button>
+            </div>
+          </div>
+          <div id="profileBody"></div>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="tab">
+        <label>Opacidad <input id="opacity" type="range" min="0.3" max="1" step="0.02" /></label>
+        <label>Set
+          <select id="setSelect"></select>
+        </label>
+        <label>Rama de datos
+          <select id="branch">
+            <option value="latest">Live (servidores normales)</option>
+            <option value="pbe">PBE (set de prueba)</option>
+          </select>
+        </label>
+        <label>Idioma de datos
+          <select id="lang">
+            <option value="es_es">Español (España)</option>
+            <option value="es_mx">Español (Latinoamérica)</option>
+            <option value="en_us">English</option>
+          </select>
+        </label>
+        <label>Partidas a analizar
+          <select id="matchCount"><option>10</option><option>20</option><option>40</option></select>
+        </label>
+        <button id="reloadData" class="primary">Descargar datos de nuevo</button>
+        <p id="dataInfo" class="hint"></p>
+        <div class="card">
+          <h3>Atajos</h3>
+          <p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> mostrar u ocultar el overlay</p>
+          <p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> modo fantasma (los clics pasan al juego)</p>
+          <p class="hint">Juega en modo «Ventana sin bordes»: en pantalla completa exclusiva Windows no deja
+            dibujar nada encima del juego.</p>
+        </div>
+        <p class="hint">Datos del juego: CommunityDragon. Este proyecto no está respaldado por Riot Games.</p>
+      </section>
+    </main>
+    <div id="tooltip" class="tooltip hidden"></div>
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script src="../core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "tft-overlay",
+  "version": "0.1.0",
+  "description": "Asistente overlay para Teamfight Tactics: datos del set actual y estadísticas vía API de Riot",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist": "electron-builder --win portable"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "dev.local.tftoverlay",
+    "productName": "TFT Overlay",
+    "files": ["src/**/*"]
+  }
+}
